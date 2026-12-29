@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#16070d">
+<title>For Ohi — A Little Forever</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@400;500;600;700&display=swap');
+:root{--rose:#f2a5b8;--gold:#e9c58c;--cream:#fff0e8;--wine:#16070d}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--wine);color:var(--cream)}
+body{font-family:'Noto Serif Bengali',serif;overflow-x:hidden;background:radial-gradient(ellipse at 50% 10%,#542033 0%,#260d19 38%,#10050a 78%) fixed}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E")}
+#stars,.petals{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.star{position:absolute;width:2px;height:2px;border-radius:50%;background:#ffe4d6;box-shadow:0 0 9px #ffd0d8;animation:twinkle 3s infinite alternate}
+@keyframes twinkle{to{opacity:.15;transform:scale(.5)}}
+main{min-height:100svh;display:grid;place-items:center;padding:28px 16px;position:relative}
+.panel{width:min(680px,100%);padding:clamp(25px,6vw,55px) clamp(20px,6vw,58px);text-align:center;border:1px solid #e9b5c43d;border-radius:28px;background:linear-gradient(145deg,#ffffff0d,#ffffff04);box-shadow:0 25px 100px #0008,inset 0 0 35px #f4b4c20b;backdrop-filter:blur(12px);position:relative}
+.eyebrow{letter-spacing:.32em;text-transform:uppercase;font:500 11px 'Cormorant Garamond',serif;color:var(--gold)}
+h1{font:500 clamp(42px,10vw,76px)/.98 'Cormorant Garamond',serif;margin:16px 0 10px;color:#ffe8e3;text-shadow:0 0 35px #ef9ebd55}
+.sub{color:#e9bac7;font-size:14px;letter-spacing:.08em}
+.rule{width:76px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:26px auto}
+.gift-wrap{height:190px;display:grid;place-items:center;perspective:700px;margin:8px auto 12px;cursor:pointer}
+.gift{width:126px;height:105px;position:relative;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 15px 25px #0009)}
+.gift-base{position:absolute;bottom:0;width:126px;height:82px;border-radius:5px 5px 10px 10px;background:linear-gradient(110deg,#8d2948,#d65b79 48%,#76213c);border:1px solid #f4b7c477}
+.gift-base:before{content:"";position:absolute;left:53px;top:0;width:20px;height:100%;background:linear-gradient(90deg,#e8c18a,#fff0c8,#c99a5b)}
+.lid{position:absolute;z-index:2;top:12px;left:-7px;width:140px;height:25px;border-radius:5px;background:linear-gradient(110deg,#a53656,#ef88a1 50%,#942d4e);border:1px solid #ffd0d877;transform-origin:8px 100%;transition:transform 1s}
+.lid:before{content:"";position:absolute;left:60px;top:0;width:20px;height:100%;background:linear-gradient(90deg,#e8c18a,#fff0c8,#c99a5b)}
+.bow{position:absolute;z-index:3;top:-10px;left:49px;width:29px;height:22px;border:7px solid #edc68f;border-radius:80% 20% 80% 20%;transform:rotate(22deg)}
+.bow:after{content:"";position:absolute;width:29px;height:22px;border:7px solid #edc68f;border-radius:20% 80% 20% 80%;left:8px;top:-5px;transform:rotate(45deg)}
+.gift.open{transform:translateY(18px) rotateX(-8deg)}.gift.open .lid{transform:translate(-12px,-72px) rotate(-24deg)}
+.hint{font-size:12px;color:#d8aab7;margin-top:4px}
+button{font:500 14px 'Noto Serif Bengali',serif;color:#2a1019;background:linear-gradient(110deg,#f4d6ae,#e8a7b8);border:0;border-radius:99px;padding:13px 27px;cursor:pointer;box-shadow:0 8px 28px #e88da044;transition:.25s}
+button:hover{transform:translateY(-2px);box-shadow:0 12px 34px #e88da066}
+#letter{display:none;text-align:left;animation:rise 1.2s both}#letter.show{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:none}}
+.letter-title{text-align:center;color:var(--gold);font:600 30px 'Cormorant Garamond',serif;margin:0 0 18px}
+.message{font-size:15px;line-height:2.05;color:#f8dfe3}
+.message p{margin:0 0 13px}
+.signature{text-align:right;color:var(--gold);font:italic 25px 'Cormorant Garamond',serif;margin-top:22px}
+.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:24px}
+.actions button:last-child{background:#ffffff12;color:#f7dce4;border:1px solid #f2b7c45c;box-shadow:none}
+#ending{display:none;padding-top:24px;animation:rise 1.5s both}#ending.show{display:block}
+.big-heart{font-size:42px;filter:drop-shadow(0 0 18px #f28cae);animation:beat 1.5s infinite}
+@keyframes beat{50%{transform:scale(1.18)}}
+.footer{margin-top:28px;color:#b98b99;font:12px 'Cormorant Garamond',serif;letter-spacing:.12em}
+.petal{position:absolute;top:-30px;color:#e78ba8;opacity:.8;animation:fall linear forwards}
+@keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(600deg);opacity:0}}
+@media(max-width:420px){.panel{border-radius:22px}.message{font-size:14px}.gift-wrap{height:165px}}
+</style>
+</head>
+<body>
+<div id="stars"></div><div class="petals" id="petals"></div>
+<main><section class="panel">
+  <div class="eyebrow">A little something for you</div>
+  <h1>For Ohi</h1>
+  <div class="sub">একটা ছোট্ট অনুভূতি, শুধু তোমার জন্য</div>
+  <div class="rule"></div>
+  <div class="gift-wrap" id="giftWrap" aria-label="Open the gift">
+    <div class="gift" id="gift"><div class="lid"></div><div class="bow"></div><div class="gift-base"></div></div>
+  </div>
+  <div class="hint" id="hint">উপহারটা খুলতে বক্সে স্পর্শ করো ✨</div>
+  <div id="letter">
+    <div class="rule"></div>
+    <h2 class="letter-title">প্রিয় ওহি,</h2>
+    <div class="message">
+      <p>নতুন বছরের শুরুতে তোমাকে একটা কথা বলতে ইচ্ছে হলো—তোমার উপস্থিতি আমার কাছে সত্যিই সুন্দর একটা অনুভূতি।</p>
+      <p>জানি না ভবিষ্যৎ আমাদের জন্য কী লিখে রেখেছে, আর তোমার মনে আমার জন্য ঠিক কতটুকু জায়গা আছে। তবে এটুকু জানি, তোমাকে ভালো লাগার অনুভূতিটা আমার কাছে খুব আন্তরিক।</p>
+      <p>তোমার হাসি যেন এমনই থাকে, তোমার প্রতিটি দিন ভালো কাটুক। নতুন বছর তোমার জীবনে নিয়ে আসুক অনেক আনন্দ, শান্তি আর স্বপ্নপূরণ।</p>
+      <p>কোনো তাড়া নেই, কোনো চাপও নেই। শুধু চেয়েছি বছরের প্রথম দিকেই আমার মনের এই ছোট্ট কথাগুলো তোমার কাছে পৌঁছে দিতে। ❤️</p>
+    </div>
+    <div class="signature">With love, Muntasir</div>
+    <div class="actions">
+      <button onclick="respond('তোমার উত্তরটা আমার কাছে খুব মূল্যবান ❤️')">একটা উত্তর দাও ❤️</button>
+      <button onclick="respond('আচ্ছা ঠিক আছে! 🥺 তুমি আস্তে আস্তে ভেবে দেখো। আমি একদম রাগ করব না, প্রমিস! 🤞 তবে মাঝে মাঝে একটু হাসি দিও, তোমার হাসিটা আমার ভীষণ ভালো লাগে। আর হ্যাঁ, বেশি দেরি করলে কিন্তু আমি ছোট্ট করে একটা “হ্যালোওও” বলব! 🙈🌷')">আরেকটু ভেবে দেখবো 🥺</button>
+    </div>
+  </div>
+  <div id="ending"><div class="big-heart">♥</div><h2 class="letter-title">শুভ নববর্ষ, ওহি!</h2><p class="message" style="text-align:center">ইয়েইই! 🥺 তুমি সময় নাও, আমি এখানেই আছি। মন ভালো রাখবে কিন্তু! ✨</p></div>
+  <div class="footer">A NEW CHAPTER · 2027</div>
+</section></main>
+<script>
+const stars=document.getElementById('stars');
+for(let i=0;i<85;i++){let s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=Math.random()*3+'s';s.style.opacity=.2+Math.random()*.8;stars.appendChild(s)}
+function petals(){let p=document.createElement('span');p.className='petal';p.textContent=['✦','✧','❀','♥'][Math.floor(Math.random()*4)];p.style.left=Math.random()*100+'%';p.style.fontSize=(10+Math.random()*12)+'px';p.style.setProperty('--drift',(Math.random()*180-90)+'px');p.style.animationDuration=(7+Math.random()*7)+'s';document.getElementById('petals').appendChild(p);setTimeout(()=>p.remove(),15000)}
+setInterval(petals,650);
+let opened=false;
+function melody(){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const c=new C();let notes=[523.25,659.25,783.99,659.25,587.33,698.46,880,783.99];notes.forEach((n,i)=>{let o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=n;g.gain.setValueAtTime(.0001,c.currentTime+i*.28);g.gain.exponentialRampToValueAtTime(.045,c.currentTime+i*.28+.04);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+i*.28+.24);o.connect(g);g.connect(c.destination);o.start(c.currentTime+i*.28);o.stop(c.currentTime+i*.28+.26)});setTimeout(()=>c.close(),3200)}catch(e){}}
+document.getElementById('giftWrap').addEventListener('click',()=>{if(opened)return;opened=true;document.getElementById('gift').classList.add('open');document.getElementById('hint').textContent='তোমার জন্য ছোট্ট একটা চিঠি…';melody();setTimeout(()=>{document.getElementById('letter').classList.add('show');document.getElementById('hint').style.display='none'},850)});
+function respond(msg){document.getElementById('letter').style.display='none';document.getElementById('ending').classList.add('show');document.querySelector('#ending p').textContent=msg+' — শুভ নববর্ষ, ওহি!';}
+</script>
+</body></html>
